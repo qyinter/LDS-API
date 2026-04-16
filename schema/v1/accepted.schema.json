@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.cctest.ai/v1/accepted.schema.json",
+  "title": "LDS Accepted",
+  "description": "Response returned when a detection task is successfully submitted. Use the returned ID to query for results.",
+  "type": "object",
+  "required": ["id", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Task ID. Use this to poll the report endpoint."
+    },
+    "status": {
+      "type": "string",
+      "const": "pending",
+      "description": "Initial status, always 'pending'."
+    },
+    "query_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Full URL to poll for the report. Optional — if absent, the consumer should construct it from the base URL + ID.",
+      "examples": ["https://cctest.ai/api/check/550e8400-e29b-41d4-a716-446655440000"]
+    }
+  }
+}

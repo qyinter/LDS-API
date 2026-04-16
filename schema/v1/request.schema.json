@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.cctest.ai/v1/request.schema.json",
+  "title": "LDS Request",
+  "description": "Universal schema for submitting a detection task to an LLM detection platform. This defines the standard input format that all conformant detection APIs should accept.",
+  "type": "object",
+  "required": ["endpoint", "api_key", "model"],
+  "additionalProperties": false,
+  "properties": {
+    "endpoint": {
+      "type": "string",
+      "format": "uri",
+      "description": "The API endpoint URL to test.",
+      "examples": [
+        "https://api.anthropic.com",
+        "https://api.openai.com/v1",
+        "https://relay.example.com/v1"
+      ]
+    },
+    "api_key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "API key for authenticating with the target endpoint. Detection platforms MUST NOT store this key beyond the lifetime of the task.",
+      "examples": ["sk-ant-xxxxx", "sk-xxxxx"]
+    },
+    "model": {
+      "type": "string",
+      "description": "The model identifier to test against.",
+      "examples": [
+        "claude-sonnet-4-20250514",
+        "claude-opus-4-20250514",
+        "gpt-4o",
+        "gemini-2.5-pro"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "description": "Declared LLM provider. If omitted, the detection platform should infer from the endpoint or model. Use lowercase identifiers.",
+      "examples": ["anthropic", "openai", "google", "deepseek"]
+    },
+    "options": {
+      "type": "object",
+      "description": "Optional detection configuration.",
+      "additionalProperties": false,
+      "properties": {
+        "token_audit": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to perform token usage auditing. This sends additional test requests and increases cost."
+        },
+        "checks": {
+          "type": "array",
+          "description": "Specific check IDs to run. If omitted, the platform runs its full default suite. Use this to selectively enable/disable checks.",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*\\.[a-z][a-z0-9_]*$"
+          },
+          "examples": [
+            ["fingerprint.check_a", "protocol.check_b", "signature.check_c"]
+          ]
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 300000,
+          "default": 60000,
+          "description": "Maximum time (ms) to wait for each individual check step. Default: 60000 (60s)."
+        },
+        "locale": {
+          "type": "string",
+          "description": "Preferred locale for human-readable messages in the report (e.g., verdict summary, error messages).",
+          "examples": ["zh", "en", "ja", "ko"]
+        }
+      }
+    },
+    "callback": {
+      "type": "object",
+      "description": "Optional webhook callback configuration. When provided, the platform will POST the completed report to this URL instead of requiring polling.",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Webhook URL to receive the completed report."
+        },
+        "headers": {
+          "type": "object",
+          "description": "Custom headers to include in the callback request (e.g., authorization).",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "trigger": {
+          "type": "object",
+          "description": "Conditions that must be met to fire the callback. If omitted, callback fires on every completion/error. All specified conditions are AND-ed together.",
+          "additionalProperties": false,
+          "properties": {
+            "on_status": {
+              "type": "array",
+              "description": "Only fire when report status matches one of these values.",
+              "items": {
+                "type": "string",
+                "enum": ["completed", "error"]
+              },
+              "examples": [["completed"], ["error"], ["completed", "error"]]
+            },
+            "on_verdict": {
+              "type": "array",
+              "description": "Only fire when verdict.result matches one of these values. Ignored if status is 'error'.",
+              "items": {
+                "type": "string",
+                "enum": ["authentic", "authentic_degraded", "third_party", "suspicious", "counterfeit", "inconclusive"]
+              },
+              "examples": [["counterfeit", "suspicious"], ["authentic"]]
+            },
+            "score_below": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Only fire when verdict.score.total is strictly below this threshold.",
+              "examples": [70, 50]
+            },
+            "score_above": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Only fire when verdict.score.total is strictly above this threshold.",
+              "examples": [90]
+            }
+          }
+        }
+      },
+      "required": ["url"]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "id": "e5f6a7b8-c9d0-1234-ef01-345678901234",
+  "status": "error",
+  "progress": {
+    "current": 5,
+    "total": 8,
+    "percentage": 0.625,
+    "current_step": "verify"
+  },
+  "error": "Signature verification request failed (retried 3 times): connection timeout",
+  "timestamp": "2026-04-16T17:00:00Z",
+
+  "detector": {
+    "name": "CCTest",
+    "version": "2.0.0",
+    "homepage": "https://cctest.ai"
+  },
+
+  "target": {
+    "endpoint": "https://unstable-relay.example.com/v1",
+    "provider": "anthropic",
+    "model": {
+      "requested": "claude-sonnet-4-20250514",
+      "responded": "claude-sonnet-4-20250514"
+    }
+  },
+
+  "verdict": null,
+
+  "checks": [
+    { "id": "example.check_1", "category": "fingerprint", "name": "Check 1", "status": "passed", "score": 15, "max_score": 15 },
+    { "id": "example.check_2", "category": "protocol", "name": "Check 2", "status": "passed", "score": 20, "max_score": 20 },
+    { "id": "example.check_3", "category": "behavior", "name": "Check 3", "status": "passed", "score": 15, "max_score": 15 }
+  ],
+
+  "cost": {
+    "total_input_tokens": 1100,
+    "total_output_tokens": 3200,
+    "total_requests": 5,
+    "estimated_cost_usd": 0.04,
+    "breakdown": [
+      {
+        "phase": "detection",
+        "requests": 5,
+        "input_tokens": 1100,
+        "output_tokens": 3200,
+        "estimated_cost_usd": 0.04
+      }
+    ]
+  },
+
+  "metrics": {
+    "first_response_latency_ms": 2300,
+    "tokens_per_second": 28.1
+  }
+}

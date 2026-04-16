@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.cctest.ai/v1/check.schema.json",
+  "title": "LDS Check",
+  "description": "A single detection check result. Checks are pluggable — each has a unique dot-notation ID and belongs to a category. Consumers should process known check IDs and gracefully skip unknown ones.",
+  "type": "object",
+  "required": ["id", "category", "name", "status", "score", "max_score"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique dot-notation identifier for this check type. Format: '<category>.<check_name>'. Each detection platform defines its own check IDs.",
+      "pattern": "^[a-z][a-z0-9]*\\.[a-z][a-z0-9_]*$",
+      "examples": [
+        "fingerprint.example_check",
+        "protocol.example_check",
+        "signature.example_check"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "description": "Broad category this check belongs to.",
+      "enum": [
+        "fingerprint",
+        "protocol",
+        "signature",
+        "capability",
+        "behavior",
+        "usage"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name for this check.",
+      "examples": [
+        "Fingerprint Check",
+        "Protocol Check",
+        "Capability Check"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "description": "Outcome of this check.",
+      "enum": ["passed", "failed", "skipped", "error"]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Score awarded for this check."
+    },
+    "max_score": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Maximum possible score for this check."
+    },
+    "message": {
+      "type": ["string", "null"],
+      "description": "Optional human-readable message explaining the result (e.g., reason for failure or partial score)."
+    },
+    "details": {
+      "type": "object",
+      "description": "Check-specific structured data. Schema varies by check ID — see the check registry for documented detail schemas. Consumers should treat this as opaque if the check ID is unknown.",
+      "additionalProperties": true
+    }
+  }
+}

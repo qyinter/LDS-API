@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "id": "d4e5f6a7-b8c9-0123-def0-234567890123",
+  "status": "running",
+  "progress": {
+    "current": 3,
+    "total": 8,
+    "percentage": 0.375,
+    "current_step": "behavior"
+  },
+  "error": null,
+  "timestamp": "2026-04-16T16:00:00Z",
+
+  "detector": {
+    "name": "CCTest",
+    "version": "2.0.0",
+    "homepage": "https://cctest.ai"
+  },
+
+  "target": {
+    "endpoint": "https://relay.example.com/v1",
+    "provider": "anthropic",
+    "model": {
+      "requested": "claude-sonnet-4-20250514",
+      "responded": "claude-sonnet-4-20250514"
+    }
+  },
+
+  "verdict": null,
+
+  "checks": [
+    { "id": "example.check_1", "category": "fingerprint", "name": "Check 1", "status": "passed", "score": 15, "max_score": 15 },
+    { "id": "example.check_2", "category": "protocol", "name": "Check 2", "status": "passed", "score": 20, "max_score": 20 }
+  ],
+
+  "cost": {
+    "total_input_tokens": 650,
+    "total_output_tokens": 1800,
+    "total_requests": 3,
+    "estimated_cost_usd": 0.02,
+    "breakdown": [
+      {
+        "phase": "detection",
+        "requests": 3,
+        "input_tokens": 650,
+        "output_tokens": 1800,
+        "estimated_cost_usd": 0.02
+      }
+    ]
+  },
+
+  "metrics": {
+    "first_response_latency_ms": 1100,
+    "tokens_per_second": 38.5
+  }
+}

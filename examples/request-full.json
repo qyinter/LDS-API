@@ -1,0 +1,22 @@
+{
+  "endpoint": "https://relay.example.com/v1",
+  "api_key": "sk-ant-xxxxx",
+  "model": "claude-sonnet-4-20250514",
+  "provider": "anthropic",
+  "options": {
+    "token_audit": true,
+    "timeout_ms": 30000,
+    "locale": "zh"
+  },
+  "callback": {
+    "url": "https://your-dashboard.example.com/api/webhook/detection",
+    "headers": {
+      "Authorization": "Bearer your-webhook-secret"
+    },
+    "trigger": {
+      "on_status": ["completed", "error"],
+      "on_verdict": ["counterfeit", "suspicious"],
+      "score_below": 70
+    }
+  }
+}

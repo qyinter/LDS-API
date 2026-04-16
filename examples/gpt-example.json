@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+  "status": "completed",
+  "progress": null,
+  "error": null,
+  "timestamp": "2026-04-16T15:00:00Z",
+
+  "detector": {
+    "name": "GPT-Verify",
+    "version": "1.0.0",
+    "homepage": "https://gpt-verify.example.com"
+  },
+
+  "target": {
+    "endpoint": "https://relay.example.com/v1/chat/completions",
+    "provider": "openai",
+    "model": {
+      "requested": "gpt-4o",
+      "responded": "gpt-4o-2025-03-15"
+    }
+  },
+
+  "verdict": {
+    "result": "authentic_degraded",
+    "confidence": 0.78,
+    "score": { "total": 72, "max": 100 },
+    "channel": "azure",
+    "summary": "GPT-4o confirmed via Azure OpenAI. Minor structural inconsistencies detected."
+  },
+
+  "checks": [
+    { "id": "example.check_1", "category": "fingerprint", "name": "Check 1", "status": "passed", "score": 15, "max_score": 15 },
+    { "id": "example.check_2", "category": "protocol", "name": "Check 2", "status": "passed", "score": 27, "max_score": 30 },
+    { "id": "example.check_3", "category": "capability", "name": "Check 3", "status": "passed", "score": 30, "max_score": 30 },
+    { "id": "example.check_4", "category": "behavior", "name": "Check 4", "status": "failed", "score": 0, "max_score": 25, "message": "Check failed." }
+  ],
+
+  "cost": {
+    "total_input_tokens": 2200,
+    "total_output_tokens": 4800,
+    "total_cache_creation_tokens": 0,
+    "total_cache_read_tokens": 0,
+    "total_requests": 6,
+    "estimated_cost_usd": 0.04,
+    "breakdown": [
+      {
+        "phase": "detection",
+        "requests": 6,
+        "input_tokens": 2200,
+        "output_tokens": 4800,
+        "estimated_cost_usd": 0.04
+      }
+    ]
+  },
+
+  "metrics": {
+    "first_response_latency_ms": 650,
+    "tokens_per_second": 78.3
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0.0",
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "status": "completed",
+  "progress": null,
+  "error": null,
+  "timestamp": "2026-04-16T12:34:56Z",
+
+  "detector": {
+    "name": "CCTest",
+    "version": "2.0.0",
+    "homepage": "https://cctest.ai"
+  },
+
+  "target": {
+    "endpoint": "https://api.anthropic.com",
+    "provider": "anthropic",
+    "model": {
+      "requested": "claude-sonnet-4-20250514",
+      "responded": "claude-sonnet-4-20250514"
+    }
+  },
+
+  "verdict": {
+    "result": "authentic",
+    "confidence": 1.0,
+    "score": { "total": 100, "max": 100 },
+    "channel": "anthropic",
+    "summary": "Official Claude via Anthropic Console"
+  },
+
+  "checks": [
+    {
+      "id": "example.check_1",
+      "category": "fingerprint",
+      "name": "Check 1",
+      "status": "passed",
+      "score": 15,
+      "max_score": 15
+    },
+    {
+      "id": "example.check_2",
+      "category": "protocol",
+      "name": "Check 2",
+      "status": "passed",
+      "score": 20,
+      "max_score": 20
+    },
+    {
+      "id": "example.check_3",
+      "category": "signature",
+      "name": "Check 3",
+      "status": "passed",
+      "score": 30,
+      "max_score": 30
+    },
+    {
+      "id": "example.check_4",
+      "category": "capability",
+      "name": "Check 4",
+      "status": "passed",
+      "score": 20,
+      "max_score": 20
+    },
+    {
+      "id": "example.check_5",
+      "category": "behavior",
+      "name": "Check 5",
+      "status": "passed",
+      "score": 15,
+      "max_score": 15
+    }
+  ],
+
+  "cost": {
+    "total_input_tokens": 4520,
+    "total_output_tokens": 12800,
+    "total_cache_creation_tokens": 800,
+    "total_cache_read_tokens": 3200,
+    "total_requests": 18,
+    "estimated_cost_usd": 0.35,
+    "breakdown": [
+      {
+        "phase": "detection",
+        "requests": 7,
+        "input_tokens": 1200,
+        "output_tokens": 3500,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "estimated_cost_usd": 0.05
+      },
+      {
+        "phase": "token_audit",
+        "requests": 11,
+        "input_tokens": 3320,
+        "output_tokens": 9300,
+        "cache_creation_tokens": 800,
+        "cache_read_tokens": 3200,
+        "estimated_cost_usd": 0.3
+      }
+    ]
+  },
+
+  "metrics": {
+    "first_response_latency_ms": 1234,
+    "tokens_per_second": 45.2
+  },
+
+  "token_audit": {
+    "enabled": true,
+    "rounds": 11,
+    "total_cost_usd": 0.0312,
+    "baseline_cost_usd": 0.0298,
+    "ratio": 1.047,
+    "cache_hit_rate": 0.82,
+    "anomalies": [],
+    "rows": [
+      {
+        "round": 1,
+        "input_tokens": 150,
+        "output_tokens": 800,
+        "cache_creation_tokens": 150,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0028,
+        "baseline_cost_usd": 0.0027,
+        "ratio": 1.037
+      },
+      {
+        "round": 2,
+        "input_tokens": 150,
+        "output_tokens": 820,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 150,
+        "cost_usd": 0.0026,
+        "baseline_cost_usd": 0.0027,
+        "ratio": 0.963
+      }
+    ]
+  }
+}

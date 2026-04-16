@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "status": "completed",
+  "progress": null,
+  "error": null,
+  "timestamp": "2026-04-16T13:00:00Z",
+
+  "detector": {
+    "name": "CCTest",
+    "version": "2.0.0",
+    "homepage": "https://cctest.ai"
+  },
+
+  "target": {
+    "endpoint": "https://shady-relay.example.com/v1",
+    "provider": "anthropic",
+    "model": {
+      "requested": "claude-sonnet-4-20250514",
+      "responded": null
+    }
+  },
+
+  "verdict": {
+    "result": "counterfeit",
+    "confidence": 1.0,
+    "score": { "total": 0, "max": 100 },
+    "channel": null,
+    "summary": "Not Claude — 100% counterfeit. The API response contains no Claude fingerprints. Likely another model (e.g., GLM, MiniMax) impersonating Claude."
+  },
+
+  "checks": [
+    {
+      "id": "example.check_1",
+      "category": "fingerprint",
+      "name": "Check 1",
+      "status": "failed",
+      "score": 0,
+      "max_score": 15,
+      "message": "Fingerprint check failed — not the claimed model."
+    }
+  ],
+
+  "cost": {
+    "total_input_tokens": 150,
+    "total_output_tokens": 400,
+    "total_cache_creation_tokens": 0,
+    "total_cache_read_tokens": 0,
+    "total_requests": 1,
+    "estimated_cost_usd": 0.002,
+    "breakdown": [
+      {
+        "phase": "detection",
+        "requests": 1,
+        "input_tokens": 150,
+        "output_tokens": 400,
+        "estimated_cost_usd": 0.002
+      }
+    ]
+  },
+
+  "metrics": {
+    "first_response_latency_ms": 890,
+    "tokens_per_second": 62.0
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.cctest.ai/v1/token_audit.schema.json",
+  "title": "LDS Token Audit",
+  "description": "Token usage audit results comparing actual consumption against an official baseline to detect token inflation or anomalies.",
+  "type": "object",
+  "required": ["enabled", "rounds", "total_cost_usd", "baseline_cost_usd", "ratio", "anomalies", "rows"],
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "description": "Whether token auditing was performed."
+    },
+    "rounds": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of audit rounds performed."
+    },
+    "total_cost_usd": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Actual total cost in USD based on reported token usage."
+    },
+    "baseline_cost_usd": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Expected total cost in USD based on official pricing baseline."
+    },
+    "ratio": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Ratio of actual cost to baseline cost. 1.0 means exact match. Values > 1.2 may indicate token inflation."
+    },
+    "cache_hit_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Cache hit rate across all audit rounds (0.0 to 1.0). null if caching is not applicable."
+    },
+    "anomalies": {
+      "type": "array",
+      "description": "List of detected anomalies during the audit.",
+      "items": {
+        "type": "object",
+        "required": ["type", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Anomaly type identifier.",
+            "enum": [
+              "token_inflation",
+              "token_deflation",
+              "cache_anomaly",
+              "cost_mismatch",
+              "missing_usage",
+              "other"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level of the anomaly.",
+            "enum": ["info", "warning", "critical"]
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable description of the anomaly."
+          },
+          "round": {
+            "type": ["integer", "null"],
+            "description": "Which audit round triggered this anomaly. null if it applies to the overall audit."
+          }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "description": "Per-round audit data.",
+      "items": {
+        "type": "object",
+        "required": ["round", "input_tokens", "output_tokens"],
+        "additionalProperties": false,
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Audit round number (1-indexed)."
+          },
+          "input_tokens": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Input tokens reported by the API for this round."
+          },
+          "output_tokens": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Output tokens reported by the API for this round."
+          },
+          "cache_creation_tokens": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Cache creation tokens for this round."
+          },
+          "cache_read_tokens": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Cache read tokens for this round."
+          },
+          "cost_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Calculated cost for this round in USD."
+          },
+          "baseline_cost_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Expected baseline cost for this round in USD."
+          },
+          "ratio": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Cost ratio for this round (actual / baseline)."
+          }
+        }
+      }
+    }
+  }
+}

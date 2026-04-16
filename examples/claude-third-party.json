@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+  "status": "completed",
+  "progress": null,
+  "error": null,
+  "timestamp": "2026-04-16T14:00:00Z",
+
+  "detector": {
+    "name": "CCTest",
+    "version": "2.0.0",
+    "homepage": "https://cctest.ai"
+  },
+
+  "target": {
+    "endpoint": "https://relay.example.com/v1",
+    "provider": "anthropic",
+    "model": {
+      "requested": "claude-sonnet-4-20250514",
+      "responded": "claude-sonnet-4-20250514"
+    }
+  },
+
+  "verdict": {
+    "result": "third_party",
+    "confidence": 0.85,
+    "score": { "total": 75, "max": 100 },
+    "channel": "aws-bedrock",
+    "summary": "Claude confirmed, routed via AWS Bedrock (non-official channel). Structural flaws detected."
+  },
+
+  "checks": [
+    { "id": "example.check_1", "category": "fingerprint", "name": "Check 1", "status": "passed", "score": 15, "max_score": 15 },
+    { "id": "example.check_2", "category": "protocol", "name": "Check 2", "status": "passed", "score": 15, "max_score": 20 },
+    { "id": "example.check_3", "category": "signature", "name": "Check 3", "status": "passed", "score": 25, "max_score": 30 },
+    { "id": "example.check_4", "category": "capability", "name": "Check 4", "status": "failed", "score": 5, "max_score": 20, "message": "Partial capability detected." },
+    { "id": "example.check_5", "category": "behavior", "name": "Check 5", "status": "passed", "score": 15, "max_score": 15 }
+  ],
+
+  "cost": {
+    "total_input_tokens": 1800,
+    "total_output_tokens": 5200,
+    "total_cache_creation_tokens": 0,
+    "total_cache_read_tokens": 0,
+    "total_requests": 7,
+    "estimated_cost_usd": 0.06,
+    "breakdown": [
+      {
+        "phase": "detection",
+        "requests": 7,
+        "input_tokens": 1800,
+        "output_tokens": 5200,
+        "estimated_cost_usd": 0.06
+      }
+    ]
+  },
+
+  "metrics": {
+    "first_response_latency_ms": 2100,
+    "tokens_per_second": 32.5
+  }
+}

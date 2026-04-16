@@ -1,0 +1,5 @@
+{
+  "endpoint": "https://api.anthropic.com",
+  "api_key": "sk-ant-xxxxx",
+  "model": "claude-sonnet-4-20250514"
+}

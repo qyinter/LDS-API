@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+
+/* Light theme (default) */
+:root {
+  --c-bg: #ffffff;
+  --c-card: #f8f9fb;
+  --c-code: #f1f3f5;
+  --c-border: #e2e5ea;
+  --c-text: #1a1a2e;
+  --c-dim: #5a5f72;
+  --c-dimmer: #9098a8;
+  --c-accent: #6c5ce7;
+  --c-accent-light: #7c6bf0;
+  --c-sidebar-bg: #f8f9fb;
+  --c-hover: rgba(0,0,0,0.03);
+  --c-badge-req-bg: rgba(234,179,8,0.1);
+  --c-badge-req-text: #b45309;
+  --c-badge-opt-bg: rgba(0,0,0,0.04);
+  --c-badge-opt-text: #9098a8;
+  --c-green: #16a34a;
+  --c-red: #dc2626;
+  --c-yellow: #ca8a04;
+  --c-blue: #2563eb;
+  --c-orange: #ea580c;
+  --c-cyan: #0891b2;
+  --c-green-bg: rgba(22,163,74,0.08);
+  --c-red-bg: rgba(220,38,38,0.08);
+  --c-yellow-bg: rgba(202,138,4,0.08);
+  --c-blue-bg: rgba(37,99,235,0.08);
+  --c-orange-bg: rgba(234,88,12,0.08);
+  --c-green-border: rgba(22,163,74,0.3);
+  --c-red-border: rgba(220,38,38,0.3);
+  --c-yellow-border: rgba(202,138,4,0.3);
+  --c-blue-border: rgba(37,99,235,0.3);
+  --c-orange-border: rgba(234,88,12,0.3);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --c-bg: #0a0a0f;
+  --c-card: #12121a;
+  --c-code: #1a1a26;
+  --c-border: #2a2a3a;
+  --c-text: #e0e0e8;
+  --c-dim: #8888a0;
+  --c-dimmer: #5a5a72;
+  --c-accent: #7c6bf0;
+  --c-accent-light: #a08ff8;
+  --c-sidebar-bg: #12121a;
+  --c-hover: rgba(255,255,255,0.03);
+  --c-badge-req-bg: rgba(251,191,36,0.12);
+  --c-badge-req-text: #fbbf24;
+  --c-badge-opt-bg: rgba(255,255,255,0.05);
+  --c-badge-opt-text: #5a5a72;
+  --c-green: #4ade80;
+  --c-red: #f87171;
+  --c-yellow: #fbbf24;
+  --c-blue: #60a5fa;
+  --c-orange: #fb923c;
+  --c-cyan: #22d3ee;
+  --c-green-bg: rgba(74,222,128,0.12);
+  --c-red-bg: rgba(248,113,113,0.12);
+  --c-yellow-bg: rgba(251,191,36,0.12);
+  --c-blue-bg: rgba(96,165,250,0.12);
+  --c-orange-bg: rgba(251,146,60,0.12);
+  --c-green-border: rgba(74,222,128,0.4);
+  --c-red-border: rgba(248,113,113,0.4);
+  --c-yellow-border: rgba(251,191,36,0.4);
+  --c-blue-border: rgba(96,165,250,0.4);
+  --c-orange-border: rgba(251,146,60,0.4);
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 3px; }
+
+pre code { font-size: 13px; line-height: 1.6; }

@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.cctest.ai/v1/report.schema.json",
+  "title": "LDS Report",
+  "description": "Universal schema for LLM API endpoint detection and verification results. Covers the full lifecycle: pending, running (with partial results), completed, and error states.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "status",
+    "timestamp",
+    "detector",
+    "target"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Schema version following semver. Consumers should check major version for compatibility.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "examples": ["1.0.0"]
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this detection report."
+    },
+    "status": {
+      "type": "string",
+      "description": "Current state of the detection task. Consumers should render UI based on this field: pending → waiting, running → progress bar + partial checks, completed → full report, error → error message.",
+      "enum": ["pending", "running", "completed", "error"]
+    },
+    "progress": {
+      "type": ["object", "null"],
+      "description": "Detection progress. Present when status is 'running'. null or absent otherwise.",
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Current step number (0-indexed start, 1-indexed during execution)."
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Total number of steps in this detection run."
+        },
+        "percentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Progress as a fraction (0.0 to 1.0). Equal to current / total."
+        },
+        "current_step": {
+          "type": "string",
+          "description": "Identifier of the step currently executing.",
+          "examples": [
+            "step_1",
+            "step_2",
+            "step_3",
+            "token_audit",
+            "evaluate"
+          ]
+        }
+      }
+    },
+    "error": {
+      "type": ["string", "null"],
+      "description": "Error message when status is 'error'. null or absent otherwise.",
+      "examples": [
+        "Target API request failed (retried 3 times)",
+        "Signature verification failed"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp. When running, this is the task creation time. When completed, this is the completion time."
+    },
+    "detector": {
+      "type": "object",
+      "description": "Information about the detection platform that produced this report.",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the detection platform.",
+          "examples": ["CCTest", "LLM-Guard", "ModelProbe"]
+        },
+        "version": {
+          "type": "string",
+          "description": "Version of the detection platform.",
+          "examples": ["2.0.0"]
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the detection platform's homepage."
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "description": "The API endpoint and model being tested.",
+      "required": ["endpoint", "provider", "model"],
+      "additionalProperties": false,
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "description": "The API endpoint URL that was tested.",
+          "examples": ["https://api.anthropic.com", "https://api.openai.com/v1"]
+        },
+        "provider": {
+          "type": "string",
+          "description": "Declared LLM provider. Use lowercase identifiers.",
+          "examples": [
+            "anthropic",
+            "openai",
+            "google",
+            "meta",
+            "mistral",
+            "deepseek"
+          ]
+        },
+        "model": {
+          "type": "object",
+          "description": "Model information.",
+          "required": ["requested"],
+          "additionalProperties": false,
+          "properties": {
+            "requested": {
+              "type": "string",
+              "description": "The model identifier sent in the request.",
+              "examples": [
+                "claude-sonnet-4-20250514",
+                "gpt-4o",
+                "gemini-2.5-pro"
+              ]
+            },
+            "responded": {
+              "type": ["string", "null"],
+              "description": "The model identifier returned in the API response. null if not available.",
+              "examples": ["claude-sonnet-4-20250514", null]
+            }
+          }
+        }
+      }
+    },
+    "verdict": {
+      "type": ["object", "null"],
+      "description": "Overall detection conclusion. Present when status is 'completed'. null or absent when pending/running/error.",
+      "required": ["result", "confidence", "score"],
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "type": "string",
+          "description": "The detection verdict.",
+          "enum": [
+            "authentic",
+            "authentic_degraded",
+            "third_party",
+            "suspicious",
+            "counterfeit",
+            "inconclusive"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence level of the verdict (0.0 to 1.0)."
+        },
+        "score": {
+          "type": "object",
+          "description": "Numeric score breakdown.",
+          "required": ["total", "max"],
+          "additionalProperties": false,
+          "properties": {
+            "total": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Total score achieved."
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Maximum possible score."
+            }
+          }
+        },
+        "channel": {
+          "type": ["string", "null"],
+          "description": "Detected API channel/source. null if not determinable.",
+          "examples": [
+            "anthropic",
+            "aws-bedrock",
+            "vertex",
+            "azure",
+            "subscription",
+            "reverse-proxy",
+            null
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "Human-readable summary of the verdict.",
+          "examples": [
+            "Official Claude via Anthropic Console",
+            "GPT-4o confirmed, routed through Azure",
+            "Not the claimed model — counterfeit detected"
+          ]
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "description": "Array of individual detection checks. When status is 'running', contains only checks completed so far (partial). When 'completed', contains all checks. Consumers should process known check IDs and gracefully skip unknown ones.",
+      "items": {
+        "$ref": "check.schema.json"
+      }
+    },
+    "cost": {
+      "type": ["object", "null"],
+      "description": "Total resource consumption. When status is 'running', reflects consumption so far. When 'completed', reflects the full run. null when pending.",
+      "required": [
+        "total_input_tokens",
+        "total_output_tokens",
+        "total_requests"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total_input_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total input tokens consumed across all requests."
+        },
+        "total_output_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total output tokens consumed across all requests."
+        },
+        "total_cache_creation_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total tokens used for cache creation (if applicable)."
+        },
+        "total_cache_read_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total tokens read from cache (if applicable)."
+        },
+        "total_requests": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of API requests made during detection."
+        },
+        "estimated_cost_usd": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Estimated total cost in USD. null if pricing is unknown."
+        },
+        "breakdown": {
+          "type": "array",
+          "description": "Cost breakdown by detection phase.",
+          "items": {
+            "type": "object",
+            "required": ["phase", "requests", "input_tokens", "output_tokens"],
+            "additionalProperties": false,
+            "properties": {
+              "phase": {
+                "type": "string",
+                "description": "Detection phase identifier.",
+                "examples": [
+                  "detection",
+                  "token_audit",
+                  "fingerprint",
+                  "capability"
+                ]
+              },
+              "requests": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Number of requests in this phase."
+              },
+              "input_tokens": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Input tokens consumed in this phase."
+              },
+              "output_tokens": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Output tokens consumed in this phase."
+              },
+              "cache_creation_tokens": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Cache creation tokens in this phase."
+              },
+              "cache_read_tokens": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Cache read tokens in this phase."
+              },
+              "estimated_cost_usd": {
+                "type": ["number", "null"],
+                "minimum": 0,
+                "description": "Estimated cost for this phase in USD."
+              }
+            }
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Performance metrics from the first detection request (snapshot of endpoint performance).",
+      "additionalProperties": false,
+      "properties": {
+        "first_response_latency_ms": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Time to first response in milliseconds."
+        },
+        "tokens_per_second": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Output token generation speed (tokens/sec)."
+        }
+      }
+    },
+    "token_audit": {
+      "$ref": "token_audit.schema.json",
+      "description": "Optional token usage audit results. Present only when token auditing was enabled."
+    }
+  }
+}
